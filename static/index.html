@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMC — Trợ lý số liệu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <div class="brand">
+        <div class="logo">CMC</div>
+        <div class="brand-copy">
+          <strong>Trợ lý số liệu</strong>
+          <span>Hỏi đáp dữ liệu bằng tiếng Việt</span>
+        </div>
+      </div>
+      <span class="demo-badge">DEMO</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tabs" aria-label="Chức năng">
+      <button class="tab active" type="button" data-tab="chat">💬 Trợ lý số liệu</button>
+      <button class="tab" type="button" data-tab="upload">📂 Cập nhật dữ liệu phòng ban</button>
+    </nav>
+
+    <section id="section-chat" class="panel active" aria-label="Trợ lý số liệu">
+      <div class="suggestions-wrap">
+        <span class="suggestions-label">Câu hỏi gợi ý</span>
+        <div class="suggestions">
+          <button class="chip" type="button">Tổng hợp doanh thu tháng 7 tính đến thời điểm hiện tại</button>
+          <button class="chip" type="button">So sánh doanh thu từng kênh tháng 6 với tháng 5</button>
+          <button class="chip" type="button">Top 5 khách hàng theo doanh thu lũy kế 2026</button>
+          <button class="chip" type="button">Tháng 6 phòng thiết kế làm bao nhiêu mẫu theo từng kênh?</button>
+        </div>
+      </div>
+
+      <div class="chat-card">
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="chat-input" rows="1" placeholder="Nhập câu hỏi về số liệu…" aria-label="Câu hỏi"></textarea>
+          <button id="send-button" class="primary-button" type="submit">Gửi</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="section-upload" class="panel" aria-label="Cập nhật dữ liệu phòng ban">
+      <div class="upload-card">
+        <div class="section-heading">
+          <span class="heading-icon">↥</span>
+          <div>
+            <h1>Cập nhật dữ liệu phòng ban</h1>
+            <p>Tải tệp Excel mới nhất để đồng bộ dữ liệu vào data lake.</p>
+          </div>
+        </div>
+        <form id="upload-form" class="upload-form">
+          <label>Phòng ban
+            <select id="phong-ban" name="phong_ban">
+              <option value="thiet_ke">Phòng Thiết kế</option>
+              <option disabled>Phòng Kinh doanh (giai đoạn sau)</option>
+              <option disabled>Phòng Kế toán (giai đoạn sau)</option>
+            </select>
+          </label>
+          <label>Tệp dữ liệu Excel
+            <input id="upload-file" name="file" type="file" accept=".xlsm,.xlsx" required>
+          </label>
+          <button id="upload-button" class="primary-button upload-button" type="submit">Tải lên &amp; cập nhật data lake</button>
+        </form>
+        <div id="upload-result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Demo nội bộ — dữ liệu BRAVO đang là số liệu giả lập</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# secrets & env
+.env
+.venv/
+
+# runtime data (data lake + uploads)
+data/
+
+# du lieu that cua cong ty — KHONG commit
+*.xlsm
+*.xlsx
+CMC_TKMau_Dashboard*.html
+
+# python
+__pycache__/
+*.pyc
+
+# misc
+.DS_Store
+Thumbs.db
+
+# playwright artifacts
+.playwright-mcp/
+
+# claude local config/skills - khong thuoc du an
+.claude/
